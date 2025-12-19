@@ -1,0 +1,6 @@
+train: swallow-code
+valid: swallow-code
+tokenizer_name_or_path: custom
+cache_dir: ${path}/data
+wrap: True
+streaming: True

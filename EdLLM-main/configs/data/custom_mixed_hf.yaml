@@ -1,0 +1,10 @@
+# 从 HuggingFace Hub 加载预处理数据
+# 使用前请修改 train 和 valid 为你的 repo_id
+# 格式: hf://username/dataset-name
+
+train: hf://asdf213/diffusion-llm-80gb
+valid: hf://asdf213/diffusion-llm-80gb
+tokenizer_name_or_path: custom
+cache_dir: /home/ubuntu/qw/workspace/diffusionLLM/data
+wrap: True
+streaming: False

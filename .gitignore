@@ -1,0 +1,10 @@
+checkpoints/
+.venv/
+__pycache__/
+*.ckpt
+*.pt
+outputs/
+wandb/
+SEDDcoder_tokenizer/tokenizer_train_data_5gb/
+tokenizer_train_data_5gb/
+swallow_code.txt

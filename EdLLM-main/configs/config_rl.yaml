@@ -1,0 +1,74 @@
+# RL Training Configuration for EdLLM + ESPO
+
+defaults:
+  - config
+  - _self_
+
+# Override mode
+mode: rl_train
+
+# RL-specific configuration
+rl:
+  # Pretrained model checkpoint
+  pretrained_checkpoint: checkpoints/edllm_pretrained.ckpt
+  
+  # Task selection: gsm8k, math, code, countdown, sudoku
+  task: gsm8k
+  
+  # Output directory
+  output_dir: checkpoints/edllm_${rl.task}_rl
+  
+  # ESPO/GRPO parameters
+  num_iterations: 4  # Number of iterations for GRPO
+  num_mc: 2  # Monte Carlo samples for ELBO estimation
+  num_generations: 4  # Number of generations per prompt
+  
+  # Diffusion generation parameters
+  diffusion_steps: 64  # Reduced from 128 for faster training
+  generation_temperature: 0.9
+  generation_batch_size: 8
+  remasking_strategy: low_confidence  # or 'random'
+  
+  # PPO parameters
+  epsilon_low: 0.2  # PPO clipping lower bound
+  epsilon_high: 0.2  # PPO clipping upper bound
+  beta: 0.01  # KL penalty coefficient
+  kl_estimator: k2  # k1, k2, or k3
+  
+  # Training parameters
+  learning_rate: 1.0e-6
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  max_grad_norm: 1.0
+  
+  # Generation parameters
+  max_prompt_length: 512
+  max_completion_length: 256
+  
+  # Reward parameters
+  reward_weights: [1.0]  # Weight for each reward function
+  scale_rewards: true  # Whether to normalize advantages
+  
+  # Logging
+  logging_steps: 10
+  save_steps: 100
+  eval_steps: 100
+  log_completions: true
+  num_completions_to_print: 3
+  
+  # WandB
+  report_to: [wandb]
+  run_name: edllm_${rl.task}_rl_${now:%Y%m%d_%H%M%S}
+
+# Override some base config for RL
+loader:
+  batch_size: ${rl.per_device_train_batch_size}
+  eval_batch_size: ${rl.generation_batch_size}
+
+sampling:
+  steps: ${rl.diffusion_steps}
+  
+trainer:
+  max_epochs: ${rl.num_train_epochs}
+  gradient_clip_val: ${rl.max_grad_norm}

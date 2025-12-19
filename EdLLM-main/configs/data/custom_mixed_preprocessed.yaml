@@ -1,0 +1,6 @@
+train: mixed-custom-preprocessed
+valid: mixed-custom-preprocessed
+tokenizer_name_or_path: custom
+cache_dir: /workspace/diffusionLLM/data
+wrap: True
+streaming: False

@@ -1,0 +1,12 @@
+{
+  "additional_special_tokens": [
+    "<|fim_prefix|>",
+    "<|fim_middle|>",
+    "<|fim_suffix|>"
+  ],
+  "bos_token": "<|endoftext|>",
+  "eos_token": "<|endoftext|>",
+  "mask_token": "<mask>",
+  "pad_token": "<pad>",
+  "unk_token": "<|endoftext|>"
+}

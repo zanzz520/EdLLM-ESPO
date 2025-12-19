@@ -1,0 +1,6 @@
+train: mixed-custom
+valid: mixed-custom
+tokenizer_name_or_path: /home/ubuntu/qw/workspace/diffusionLLM/SEDDcoder_tokenizer
+cache_dir: /home/ubuntu/qw/workspace/diffusionLLM/data
+wrap: True
+streaming: True

@@ -1,0 +1,10 @@
+name: big
+type: ddit
+hidden_size: 2048      # 增大隐藏层维度
+cond_dim: 256          # 条件维度可适当增大
+length: 1024
+n_blocks: 32           # 增加层数
+n_heads: 32            # 增加注意力头数
+scale_by_sigma: True
+dropout: 0.1
+tie_word_embeddings: False
